@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Assistbean",
+  "version": "1.0",
+  "description": "Earn your time back. Shorten Membean sessions to 3 minutes.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://example.com/*"],
+      "js": [
+        "main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

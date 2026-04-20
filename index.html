@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Demo</title>
+</head>
+<body>
+    <button onclick="push()">Push Notification</button>
+
+    <script>
+        // 1. Ask for permission immediately when the page loads
+        window.onload = () => {
+            requestPermission();
+        };
+
+        async function requestPermission() {
+            if (!("Notification" in window)) {
+                console.log("This browser does not support desktop notification");
+                return;
+            }
+            
+            const permission = await Notification.requestPermission();
+            console.log('Permission status:', permission);
+        }
+
+        function push() {
+    console.log("Current Permission Status:", Notification.permission);
+
+    if (Notification.permission === 'granted') {
+        try {
+            const notification = new Notification('Hello!', {
+                body: 'It is working now.',
+            });
+            
+            notification.onerror = (err) => console.error("Notification Error:", err);
+        } catch (e) {
+            console.error("Notification construction failed:", e);
+        }
+    } else if (Notification.permission === 'default') {
+        console.log("Permission not requested yet. Requesting...");
+        requestPermission();
+    } else {
+        console.error("Permission is explicitly DENIED.");
+    }
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+div#session-state has an attribute `data-state` which may say what type of question user is on (such as "spelltest", "study", "review")
+
+
+THIS EXTENSION MAY make the user get AT MOST one question wrong. This is because of answer-typing questions.
+
+
+I DONT KNOW BUTTONS:
+#notsure
+That's it!
+
+
+For typing questions:
+Element a.sound#pronounce-sound can tell you the answer.
+The attribute "path" is "audio/words/[name of prouncer (e.g., Amy)]-[word]"
